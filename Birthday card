@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body { background-color: #fce4ec; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial', sans-serif; }
+        h1 { color: #d81b60; margin-bottom: 50px; text-shadow: 2px 2px #fff; }
+        
+        /* The Cake */
+        .cake { position: relative; width: 200px; height: 100px; background: #f48fb1; border-radius: 10px 10px 0 0; box-shadow: 0 10px #f06292; }
+        .cake::before { content: ""; position: absolute; width: 200px; height: 40px; background: #ad1457; top: 30px; }
+        
+        /* The Candles */
+        .candles { position: absolute; top: -40px; width: 100%; display: flex; justify-content: space-around; padding: 0 20px; box-sizing: border-box; }
+        .candle { width: 15px; height: 40px; background: #fff; position: relative; cursor: pointer; }
+        
+        /* The Flame */
+        .flame {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 18px; background: orange; border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px gold; animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .off { display: none; }
+        .message { margin-top: 30px; font-size: 1.5rem; color: #880e4f; opacity: 0; transition: opacity 1s; }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Make a Wish!</h1>
+    
+    <div class="cake">
+        <div class="candles">
+            <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowOut(this)"><div class="flame"></div></div>
+        </div>
+    </div>
+
+    <div class="message" id="msg">🎂 May all your dreams come true! 🎂</div>
+
+    <script>
+        let blownOutCount = 0;
+        function blowOut(candle) {
+            const flame = candle.querySelector('.flame');
+            if (!flame.classList.contains('off')) {
+                flame.classList.add('off');
+                blownOutCount++;
+            }
+            
+            if (blownOutCount === 3) {
+                document.getElementById('msg').style.opacity = '1';
+                document.getElementById('title').innerText = "Happy Birthday!";
+            }
+        }
+    </script>
+</body>
+</html>
+echo "# Birthday-card" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/twistarke-droid/Birthday-card.git
+git push -u origin main 
